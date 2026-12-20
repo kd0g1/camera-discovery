@@ -1,0 +1,13 @@
+[Unit]
+Description=Camera Discovery Engine
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/camera-discovery
+ExecStart=/home/pi/camera-discovery/.venv/bin/python /home/pi/camera-discovery/main.py
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=multi-user.target
