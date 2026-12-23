@@ -4,9 +4,9 @@ After=network-online.target
 Wants=network-online.target
 [Service]
 Type=simple
-User=pi
-WorkingDirectory=/home/pi/camera-discovery
-ExecStart=/home/pi/camera-discovery/.venv/bin/python /home/pi/camera-discovery/main.py
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=__DIR__/.venv/bin/python __DIR__/main.py
 Restart=on-failure
 RestartSec=10
 [Install]

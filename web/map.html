@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Discovery map</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<link rel="stylesheet" href="/static/vendor/MarkerCluster.css">
+<link rel="stylesheet" href="/static/map.css">
+</head>
+<body>
+<aside id="panel">
+  <header>
+    <h1>Camera Discovery</h1>
+    <button id="toggle" type="button" aria-expanded="true" aria-controls="controls">Hide</button>
+  </header>
+  <div id="controls">
+    <p id="summary" role="status">Loading cameras…</p>
+    <label>Search
+      <input id="q" type="search" placeholder="Name, road or place" autocomplete="off">
+    </label>
+    <label>Source <select id="source"><option value="">All sources</option></select></label>
+    <label>Country <select id="country"><option value="">All countries</option></select></label>
+    <label>Category <select id="category"><option value="">All categories</option></select></label>
+    <fieldset id="statuses"><legend>Status</legend></fieldset>
+    <div class="radius">
+      <label>Radius (miles) <input id="miles" type="number" min="1" max="12450" value="25"></label>
+      <button id="near" type="button" aria-pressed="false">Search an area</button>
+    </div>
+    <p id="hint" role="status"></p>
+    <ul id="results"></ul>
+    <section>
+      <h2>Data credits</h2>
+      <ul id="credits"></ul>
+    </section>
+  </div>
+</aside>
+<main id="map" aria-label="World map of public cameras"></main>
+<script src="/static/vendor/leaflet.js"></script>
+<script src="/static/vendor/leaflet.markercluster.js"></script>
+<script src="/static/map.js"></script>
+</body>
+</html>
